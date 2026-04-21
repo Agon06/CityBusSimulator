@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Bus Simulator — Prishtina</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Cinematic letterbox bars -->
+    <div id="cinematic-bar-top"></div>
+    <div id="cinematic-bar-bottom"></div>
+
+    <!-- ===== CAMERA TOGGLE ===== -->
+    <button id="cam-toggle" onclick="window.toggleCamera()">
+        <i class="fas fa-eye"></i> Free Camera
+    </button>
+
+    <!-- ===== ROUTE SELECTOR ===== -->
+    <div id="control-panel">
+        <div id="panel-header">
+            <div class="panel-badge"><i class="fas fa-bus panel-icon"></i></div>
+            <div>
+                <div class="panel-kicker">Urban Transit</div>
+                <span>Prishtina Bus</span>
+            </div>
+        </div>
+
+        <div class="route-search-card">
+            <label for="route-search" class="route-label">Kerko lokacion</label>
+            <div class="search-shell">
+                <i class="fas fa-magnifying-glass"></i>
+                <input id="route-search" type="search" placeholder="Shkruani universitet, park, terminal..." />
+            </div>
+        </div>
+
+        <div class="route-selector-grid">
+            <div class="route-card">
+                <label for="start-node" class="route-label">Nisja</label>
+                <div class="route-input-row">
+                    <span class="stop-dot dot-start"></span>
+                    <select id="start-node"></select>
+                </div>
+            </div>
+
+            <div class="route-card route-card-destination">
+                <label for="end-node" class="route-label">Destinacioni</label>
+                <div class="route-connector"></div>
+                <div class="route-input-row">
+                    <span class="stop-dot dot-end"></span>
+                    <select id="end-node"></select>
+                </div>
+            </div>
+        </div>
+
+        <button id="start-route-btn" class="start-route-btn" disabled>
+            <i class="fas fa-route"></i>
+            Nise Simulimin
+        </button>
+    </div>
+
+    <!-- ===== CLEAN ETA STRIP (right) ===== -->
+    <div id="eta-panel">
+        <div class="eta-row eta-route-row">
+            <i class="fas fa-route eta-icon"></i>
+            <span id="route-path" class="eta-route-text">Zgjidhni destinacionin...</span>
+        </div>
+        <div class="eta-divider"></div>
+        <div class="eta-row">
+            <i class="fas fa-map-marker-alt eta-icon pin-icon"></i>
+            <span id="eta-dist" class="eta-value">—</span>
+            <span class="eta-unit">km</span>
+        </div>
+        <div class="eta-row">
+            <i class="fas fa-clock eta-icon clock-icon"></i>
+            <span id="eta-time" class="eta-value">—</span>
+            <span class="eta-unit">min</span>
+        </div>
+    </div>
+
+    <!-- ===== MISSION STATUS BAR ===== -->
+    <div id="mission-bar">
+        <i class="fas fa-circle-info"></i>
+        <span id="mission-text">Zgjidhni destinacionin...</span>
+    </div>
+
+    <!-- ===== SUCCESS OVERLAY ===== -->
+    <div id="success-overlay">
+        <div id="success-card">
+            <div class="success-check"><i class="fas fa-check-circle"></i></div>
+            <h2>Udhëtimi u krye me sukses!</h2>
+            <div class="success-stats">
+                <div class="success-stat">
+                    <i class="fas fa-map-marker-alt stat-icon pin-icon"></i>
+                    <span id="success-km">—</span>
+                </div>
+                <div class="success-stat">
+                    <i class="fas fa-clock stat-icon clock-icon"></i>
+                    <span id="success-time">—</span>
+                </div>
+            </div>
+            <button id="restart-btn" onclick="location.reload()">
+                <i class="fas fa-rotate-right"></i> Fillo Sërish
+            </button>
+        </div>
+    </div>
+
+    <script type="importmap">
+        { "imports": {
+            "three":          "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/":  "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }}
+    </script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
